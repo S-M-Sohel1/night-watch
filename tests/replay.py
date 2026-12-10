@@ -4,7 +4,7 @@ Usage:
   python -m tests.replay                       # in-process, rules primed from the spec (no API key needed)
   python -m tests.replay --live                # in-process, compile rules with Claude (needs ANTHROPIC_API_KEY)
   python -m tests.replay --url https://x.up.railway.app   # against a deployed service
-  python -m tests.replay --file path/to/night.json --session-suffix -2   # fresh session id
+  python -m tests.replay --file path/to/night.json --session-suffix=-2   # fresh session id
 """
 from __future__ import annotations
 

@@ -40,7 +40,7 @@ python -m tests.test_engine                  # ordering, duplicates, ledger, hol
 python -m tests.replay                       # Night 0 with the spec's compiled rules (no key needed)
 python -m tests.replay --live                # Night 0 compiling the rules with Claude
 python -m tests.rule_cases --repeat 2        # 14 harder rule texts, checked against hand-written answers
-python -m tests.replay --url https://<app>.up.railway.app --session-suffix -run1
+python -m tests.replay --url https://<app>.up.railway.app --session-suffix=-run1
 ```
 
 ## Deploy (Railway)
