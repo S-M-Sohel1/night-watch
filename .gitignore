@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets (API keys) - keep only the example file
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Logs and local output
+*.log
+logs/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local AI-tool settings
+.claude/settings.local.json
+
+# Railway CLI local link
+.railway/
