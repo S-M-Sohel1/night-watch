@@ -138,9 +138,14 @@ class Session:
                 gap_deadline = now + self.gap_timeout
             remaining = gap_deadline - now
             if remaining <= 0:
-                log.info("%s: giving up seq %s", self.sid, self.next_seq)
-                self.given_up.add(self.next_seq)
-                self.next_seq += 1
+                # Give up the whole gap at once: every missing seq below the
+                # earliest waiting event. Waiting gap_timeout per missing seq
+                # would let a run of dropped events blow the 8 s HTTP limit.
+                first_waiting = min(self.pending)
+                lost = list(range(self.next_seq, first_waiting))
+                log.info("%s: giving up seqs %s", self.sid, lost)
+                self.given_up.update(lost)
+                self.next_seq = first_waiting
                 gap_deadline = None
                 continue
             self.arrived.clear()
